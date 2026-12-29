@@ -1,0 +1,18 @@
+name: 改进建议
+description: 说明一个具体的使用问题和验证方法
+title: "[Proposal] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 遇到的实际问题
+      description: 描述使用场景、当前做法和限制，避免粘贴私人资料。
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: 怎样验证改进有效
+      description: 给出可用合成数据复现的例子，以及应该保留的证据和授权边界。
+    validations:
+      required: true

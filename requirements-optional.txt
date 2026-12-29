@@ -1,0 +1,2 @@
+# Optional local image dHash. Core application does not import it at startup.
+Pillow==13.0.0

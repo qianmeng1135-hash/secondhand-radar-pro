@@ -1,0 +1,43 @@
+name: Python regression tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - name: Prepare virtual display, fonts and local image tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb xauth tk8.6 tesseract-ocr tesseract-ocr-eng fonts-noto-cjk
+          python -m pip install --only-binary=:all: -r requirements-optional.txt
+          python -c "import tkinter, sqlite3, PIL; print(tkinter.TkVersion, sqlite3.sqlite_version, PIL.__version__)"
+      - name: Verify exact Windows inputs without building an EXE
+        run: |
+          python tools/prepare_windows.py --download
+          python build_windows.py --verify-only
+      - name: Run offline tests on a fresh display and check every retained ID
+        run: |
+          xvfb-run -a -s '-screen 0 1440x1000x24 -nolisten tcp' python run_tests.py
+          python tools/check_tests.py
+      - name: Replay synthetic quotes and project lots
+        run: |
+          python tools/replay_samples.py
+          python tools/verify_project_results.py

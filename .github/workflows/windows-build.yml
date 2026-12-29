@@ -1,0 +1,90 @@
+name: Build and verify Windows desktop
+on:
+  workflow_dispatch:
+    inputs:
+      verify_windows_11_arm:
+        description: 'Also run the x64 binary on a GitHub Windows 11 ARM runner (emulation)'
+        type: boolean
+        required: false
+        default: false
+permissions:
+  contents: read
+jobs:
+  windows-exe:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+          architecture: x64
+      - name: Fetch and verify locked wheels
+        run: python tools/prepare_windows.py --download
+      - name: Build with the same one-click script as the desktop distribution
+        shell: cmd
+        run: call Build-Windows.cmd
+      - name: Verify native host, PE hash and a standalone copy with the bundled corpus
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $report = Get-Content -Raw -Encoding utf8 reports/windows_build_status.json | ConvertFrom-Json
+          if (-not $report.native_windows -or $report.status -ne 'WINDOWS_EXE_BUILT_AND_SMOKE_PASSED') {
+            throw 'A native Windows build and both startup checks are required here.'
+          }
+          $file = Resolve-Path 'dist/SecondhandRadarPro.exe'
+          if ((Get-FileHash $file -Algorithm SHA256).Hash -ne $report.exe_sha256) { throw 'EXE hash mismatch' }
+          $dir = Join-Path $env:RUNNER_TEMP ('雷达 验收 ' + [guid]::NewGuid())
+          New-Item -ItemType Directory -Path $dir | Out-Null
+          Copy-Item $file $dir
+          $proc = Start-Process -FilePath (Join-Path $dir 'SecondhandRadarPro.exe') -WorkingDirectory $dir -ArgumentList '--data-dir data --smoke-test-output smoke.json --verify-bundled-samples' -Wait -PassThru
+          if ($proc.ExitCode -ne 0) { throw 'Standalone EXE failed' }
+          Copy-Item (Join-Path $dir 'smoke.json') reports/ci_standalone_smoke.json
+          $smoke = Get-Content -Raw -Encoding utf8 reports/ci_standalone_smoke.json | ConvertFrom-Json
+          if (-not $smoke.synthetic_only -or -not $smoke.frozen -or -not $smoke.bundled_samples -or $smoke.imported_records -ne 73 -or $smoke.status -ne 'PASSED' -or $smoke.published_projects.records -ne 15 -or $smoke.published_projects.profit_outputs -ne 0) { throw 'Unexpected results' }
+      - name: Keep verified EXE and non-private CI results
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: SecondhandRadarPro-Windows-build-and-evidence
+          path: |
+            dist/SecondhandRadarPro.exe
+            Check-Windows.cmd
+            Check-Windows11.cmd
+            LICENSE
+            docs/third_party_notices/
+            reports/windows_build_status.json
+            reports/windows_frozen_smoke.json
+            reports/test_results.json
+            reports/junit.xml
+            reports/ci_standalone_smoke.json
+          retention-days: 7
+          if-no-files-found: error
+  windows11-arm:
+    needs: windows-exe
+    if: inputs.verify_windows_11_arm
+    runs-on: windows-11-arm
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: SecondhandRadarPro-Windows-build-and-evidence
+      - name: Check the same x64 EXE under Windows 11 ARM emulation
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $report = Get-Content -Raw -Encoding utf8 reports/windows_build_status.json | ConvertFrom-Json
+          $exe = Resolve-Path 'dist/SecondhandRadarPro.exe'
+          if ((Get-FileHash $exe -Algorithm SHA256).Hash -ne $report.exe_sha256) { throw 'EXE hash mismatch' }
+          $proc = Start-Process -FilePath $exe -ArgumentList '--target-check-output windows11_arm.json' -WorkingDirectory $PWD -Wait -PassThru
+          if ($proc.ExitCode -ne 0) { throw 'Windows 11 check did not pass' }
+          $result = Get-Content -Raw -Encoding utf8 windows11_arm.json | ConvertFrom-Json
+          if ($result.status -ne 'WINDOWS11_ARM_X64_EMULATION_SMOKE_PASSED' -or $result.exe_sha256 -ne $report.exe_sha256 -or $result.host -ne 'arm64' -or $result.process -ne 'x64' -or $result.published_projects.records -ne 15 -or $result.imported_records -ne 73) { throw 'Unexpected host or evidence' }
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Windows11-ARM-emulation-report
+          path: windows11_arm.json
+          retention-days: 7
+          if-no-files-found: error

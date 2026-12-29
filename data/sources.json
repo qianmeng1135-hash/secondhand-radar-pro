@@ -1,0 +1,58 @@
+[
+  {
+    "name": "闲鱼",
+    "status": "用户保存网页，需核对解析结果",
+    "mode": "保存 HTML / 网页剪贴板 / 文件",
+    "limits": "页面需先正常加载。推荐卡待确认，登录限制下不抓取，不推断发布时间或成交额。",
+    "url": "https://www.goofish.com"
+  },
+  {
+    "name": "V2EX 二手交易",
+    "status": "可单次读取，线上可用性待核对",
+    "mode": "单次 GET / 保存二手交易主题 HTML",
+    "limits": "只保留明确人民币实物报价。订阅只有首帖，需查后续回复。降价或已出不等于成交金额。",
+    "url": "https://www.v2ex.com/go/all4all"
+  },
+  {
+    "name": "转转",
+    "status": "需平台授权，搜索返回待实测",
+    "mode": "官方授权单次查询 / 兼容 HTML",
+    "limits": "需官方搜索权限。接口未公布输出结构。HTML 仅支持可见 Product / Offer，当前站点兼容性未确认。",
+    "url": "https://open.zhuanzhuan.com/docs"
+  },
+  {
+    "name": "爱回收",
+    "status": "未接入商品接口",
+    "mode": "人工记录估价/报价",
+    "limits": "开放平台需商务合作；回收估价不等于成交价。",
+    "url": "https://neon.aihuishou.com"
+  },
+  {
+    "name": "拍拍 / 京东二手",
+    "status": "未接入商品接口",
+    "mode": "人工录入与链接",
+    "limits": "paipai.jd.com跳转paipai.com；未验证匿名商品价格接口。",
+    "url": "https://www.paipai.com"
+  },
+  {
+    "name": "淘宝 / 京东 / 拼多多新品",
+    "status": "仅供人工参考",
+    "mode": "新品参考价字段与来源备注",
+    "limits": "授权联盟API需申请；优惠/补贴/规格需人工核对，不作为二手成交样本。",
+    "url": "https://developer.alibaba.com/docs/doc.htm?articleId=118970&docType=1&treeId=713"
+  },
+  {
+    "name": "e交易二手设备",
+    "status": "可解析格式匹配的结果列表",
+    "mode": "用户保存已成交结果列表 HTML",
+    "limits": "仅保留有报价、项目成交额和单位的历史公示。整批成交不拆分，不能用于单件估值或利润。",
+    "url": "https://www.ejy365.com/jygg_more?project_type=ESSB&status=YES_CJ"
+  },
+  {
+    "name": "其他渠道 / 用户提供文件",
+    "status": "支持 CSV 或 JSON 文件",
+    "mode": "手动输入、粘贴、文件更新监控",
+    "limits": "可自由填写平台与类别；来源、时点、价格性质必须明确，缺证据不估利润。",
+    "url": "https://www.goofish.com"
+  }
+]

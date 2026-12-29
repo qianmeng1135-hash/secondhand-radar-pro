@@ -1,0 +1,35 @@
+name: 缺陷报告
+description: 使用模拟数据说明可以复现的问题
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "请勿提供真实网页、私人路径、订单、密钥或屏幕截图。安全问题请看 SECURITY.md。"
+  - type: input
+    id: environment
+    attributes:
+      label: 系统和版本
+      description: 操作系统、应用版本、源码或 EXE、Python 版本与位数
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 最短复现步骤
+      description: 使用空白测试库。必要时附上自制的几行模拟输入。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 预期与实际结果
+      description: 请注明受影响的入口、金额单位、时间和证据类型，只提供必要的脱敏错误行。
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 隐私检查
+      options:
+        - label: 已检查内容，没有私人数据或有效凭据。
+          required: true

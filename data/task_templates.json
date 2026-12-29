@@ -1,0 +1,8 @@
+[
+ {"name":"罗技 G304 · 观察","keywords":"G304,罗技鼠标","models":"G304","brand":"罗技","category":"鼠标","region":"","min_price":100,"max_price":15000,"exclude":"求购,租赁","min_profit":3000,"max_loss":10000,"frequency":300,"source_path":"","state":"在售","max_age_hours":168,"enabled":false},
+ {"name":"VXE R1 系列 · 观察","keywords":"VXE,R1","models":"R1,R1 Pro,R1 Pro Max","brand":"VXE","category":"鼠标","region":"","min_price":100,"max_price":20000,"exclude":"求购,租赁","min_profit":3000,"max_loss":10000,"frequency":300,"source_path":"","state":"在售","max_age_hours":168,"enabled":false},
+ {"name":"雷柏鼠标 · 观察","keywords":"雷柏,Rapoo","models":"","brand":"雷柏","category":"鼠标","region":"","min_price":100,"max_price":15000,"exclude":"求购","min_profit":3000,"max_loss":10000,"frequency":900,"source_path":"","state":"在售","max_age_hours":168,"enabled":false},
+ {"name":"机械键盘 · 观察","keywords":"机械键盘","models":"","brand":"","category":"键盘","region":"","min_price":100,"max_price":20000,"exclude":"求购,轴体单卖","min_profit":3000,"max_loss":10000,"frequency":900,"source_path":"","state":"在售","max_age_hours":168,"enabled":false},
+ {"name":"神牛小闪光灯 · 观察","keywords":"神牛,IT30,IT32","models":"IT30,IT32","brand":"神牛","category":"摄影配件","region":"","min_price":100,"max_price":25000,"exclude":"求购","min_profit":3000,"max_loss":10000,"frequency":900,"source_path":"","state":"在售","max_age_hours":168,"enabled":false},
+ {"name":"Switch 实体卡带 · 观察","keywords":"Switch,卡带","models":"","brand":"任天堂","category":"游戏卡带","region":"","min_price":100,"max_price":20000,"exclude":"账号,下载版,破解","min_profit":3000,"max_loss":10000,"frequency":900,"source_path":"","state":"在售","max_age_hours":168,"enabled":false}
+]

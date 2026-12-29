@@ -1,0 +1,2 @@
+# Only required on Windows to BUILD an EXE. Desktop source needs no pip packages.
+pyinstaller==6.22.3
